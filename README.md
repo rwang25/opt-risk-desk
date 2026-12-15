@@ -56,8 +56,8 @@ condor = [  # entry prices per share
     PricedLeg(leg(Right.CALL, "110", 1), D("0.50")),
 ]
 summary = analyze(condor)
-summary.max_loss    # Bounded(amount=Decimal("340.00"))
-summary.max_gain    # Bounded(amount=Decimal("160.00"))
+summary.max_loss  # Bounded(amount=Decimal("340.00"))
+summary.max_gain  # Bounded(amount=Decimal("160.00"))
 summary.breakevens  # [Decimal("93.40"), Decimal("106.60")]
 ```
 
@@ -67,7 +67,7 @@ Pricing and implied volatility:
 from opt_risk_desk.pricing import american_price, implied_vol
 
 price = float(american_price(100.0, 95.0, 30 / 365, 0.04, 0.25, "put").item())  # 0.9021
-implied_vol(price, 100.0, 95.0, 30 / 365, 0.04, "put")                         # 0.25
+implied_vol(price, 100.0, 95.0, 30 / 365, 0.04, "put")  # 0.25
 ```
 
 A scenario view needs a `MarketSnapshot` (the stock quote, the option chain, rates and
@@ -78,11 +78,13 @@ from opt_risk_desk.models import Right, ScenarioInputs, TradeSpec
 from opt_risk_desk.scenarios import build_scenario_view
 from tests.synthetic import NOW, leg, snapshot
 
-trade = TradeSpec(account_id="demo", legs=[leg(Right.PUT, 95, -1), leg(Right.PUT, 90, 1)], order_type="market")
+trade = TradeSpec(
+    account_id="demo", legs=[leg(Right.PUT, 95, -1), leg(Right.PUT, 90, 1)], order_type="market"
+)
 view = build_scenario_view(ScenarioInputs(trade=trade, market=[snapshot()], events=[], now=NOW))
-view.max_loss       # exact, at expiry
+view.max_loss  # exact, at expiry
 view.bad_week_loss  # worst grid loss under low, middle and high volatility
-view.rows           # every scenario row, with P&L and odds
+view.rows  # every scenario row, with P&L and odds
 ```
 
 ## How it is tested
